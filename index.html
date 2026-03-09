@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To my crush 💘</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #ffe6f1;
+            /* Siguraduhin na tama ang path ng image mo dito */
+            background-image: url('image/heart.PNG');
+            background-size: contain;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 400px;
+            max-width: 90%;
+            overflow: hidden;
+            margin: 20px;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #e63946;
+        }
+
+        input[type="text"] {
+            text-align: center;
+            width: 80%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #e63946;
+            border-radius: 25px;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        button {
+            width: 85%;
+            padding: 12px;
+            background-color: #e63946;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #d62828;
+            transform: scale(1.05);
+        }
+
+        .alert {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+            width: 100%;
+            text-align: left;
+            font-size: 16px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Please Enter Your Name</h1>
+        <p style="font-size: 30px; margin: 10px 0;">🫣</p>
+        <input type="text" id="userName" placeholder="Your name here">
+        <br>
+        <button onclick="greetUser()">Submit</button>
+        <div id="greetingMessage" class="alert"></div>
+    </div>
+
+    <script>
+        function typeWriter(element, text, speed, callback) {
+            let i = 0;
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else if (callback) {
+                    callback();
+                }
+            }
+            type();
+        }
+
+        function greetUser() {
+            let userName = document.getElementById("userName").value;
+            let greetingMessage = document.getElementById("greetingMessage");
+            let additionalText = "\n\nHey, my heart has been whispering something to me, and I think it's finally time to tell you... ( 😣 ) \n\nI just can't stop thinking about how amazing you are. You're honestly so attractive, but.........\n\nIt's more than just that.\n\nThere's something about you that keeps me thinking about you all the time.\n\nHmmm.\nHmmmmm.\nUhmmmmmmmmmmm.\n\nI LIKE YOU 💘";
+
+            if (userName.trim() !== "") {
+                // I-reset ang message box
+                greetingMessage.innerHTML = ""; 
+                greetingMessage.style.display = "block";
+                greetingMessage.style.backgroundColor = "#fff0f3"; // Light pink background para sa message
+                greetingMessage.style.color = "#333";
+
+                typeWriter(greetingMessage, "Hello, " + userName + "!", 80, function() {
+                    setTimeout(function() {
+                        typeWriter(greetingMessage, additionalText, 40);
+                    }, 800);
+                });
+            } else {
+                greetingMessage.textContent = "Please enter your name.";
+                greetingMessage.style.backgroundColor = "#dc3545"; 
+                greetingMessage.style.color = "white";
+                greetingMessage.style.display = "block";
+            }
+        }
+    </script>
+
+</body>
+</html>
